@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "Owl Pod | Your Story Matters" %></title>
+    <meta name="description" content="Mentorship, clinic care, and education for compassionate mental-health support.">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <!-- Navbar -->
+    <header class="navbar" data-controller="mobile-menu">
+      <div class="navbar-inner">
+        <a href="/" class="navbar-logo">
+          <img src="/branding/owlpod-crest.jpg" alt="Owl Pod crest">
+          <div class="navbar-logo-text">
+            <span class="navbar-logo-name">OWL POD</span>
+            <span class="navbar-logo-tagline">Trust &bull; Kindness &bull; Justice</span>
+          </div>
+        </a>
+
+        <nav>
+          <ul class="navbar-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/mental-health">Mental Health</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="https://owlpod.janeapp.com" class="btn-primary" target="_blank" rel="noopener noreferrer" data-turbo="false">Patient Portal</a></li>
+          </ul>
+        </nav>
+
+        <button class="mobile-menu-btn" data-action="click->mobile-menu#toggle" aria-label="Open menu">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+
+      <div data-mobile-menu-target="menu" class="mobile-menu">
+        <a href="/" data-action="click->mobile-menu#close">Home</a>
+        <a href="/mental-health" data-action="click->mobile-menu#close">Mental Health</a>
+        <a href="/faq" data-action="click->mobile-menu#close">FAQ</a>
+        <a href="/contact" data-action="click->mobile-menu#close">Contact</a>
+        <a href="https://owlpod.janeapp.com" class="btn-primary" target="_blank" rel="noopener noreferrer" data-turbo="false" style="text-align: center; margin-top: 0.5rem;">Patient Portal</a>
+      </div>
+    </header>
+
+    <% if notice.present? %>
+      <div class="flash-notice"><%= notice %></div>
+    <% end %>
+    <% if alert.present? %>
+      <div class="flash-alert"><%= alert %></div>
+    <% end %>
+
+    <main id="main-content">
+      <%= yield %>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-brand-name">OWL POD</div>
+          <p class="footer-brand-desc">
+            Compassionate mental healthcare<br>
+            rooted in kindness, trust, and justice.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/mental-health">Mental Health</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Access</h4>
+          <ul class="footer-links">
+            <li><a href="https://owlpod.janeapp.com" target="_blank" rel="noopener noreferrer" data-turbo="false">Patient Portal</a></li>
+            <li><a href="/referral_form.pdf" data-turbo="false">Referral Form</a></li>
+            <li><a href="mailto:info@owlpod.ca">Staff Login</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Contact</h4>
+          <p class="footer-contact-item">587-317-9978</p>
+          <p class="footer-contact-item">Fax: 1-833-695-7637</p>
+          <p class="footer-contact-item"><a href="mailto:info@owlpod.ca">info@owlpod.ca</a></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copyright">&copy; 2025 OWL POD Ltd</span>
+        <span class="footer-tagline">YOUR STORY MATTERS.</span>
+      </div>
+    </footer>
+  </body>
+</html>

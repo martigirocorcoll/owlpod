@@ -1,0 +1,147 @@
+<!-- Page Hero -->
+<div class="page-header">
+  <span class="page-header-label">Mental Health</span>
+  <h1 class="page-header-title">Virtual healthcare when you need it most.</h1>
+  <p class="page-header-subtitle">Comprehensive virtual mental healthcare delivered by medical doctors, covered by Alberta Health Services.</p>
+</div>
+
+<!-- How It Works -->
+<section class="section-alt">
+  <div class="section-inner">
+    <h2 class="section-heading section-heading-center">How it works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">01</div>
+        <div class="step-label">Refer</div>
+        <p class="step-text">Ask your family doctor to refer you to Owl Pod using our referral form.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">02</div>
+        <div class="step-label">Intake</div>
+        <p class="step-text">We will contact you to complete a questionnaire and book your first session.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">03</div>
+        <div class="step-label">Care</div>
+        <p class="step-text">Begin virtual sessions with one of our compassionate physicians.</p>
+      </div>
+    </div>
+    <div class="btn-group" style="justify-content: center; margin-top: 3rem;">
+      <a href="/referral_form.pdf" class="btn-primary" data-turbo="false">Referral Form for Physicians</a>
+      <a href="https://owlpod.janeapp.com" class="btn-secondary" target="_blank" rel="noopener noreferrer" data-turbo="false">Patient Portal</a>
+    </div>
+  </div>
+</section>
+
+<!-- Our Clinic -->
+<section id="clinic" class="section-white">
+  <div class="section-inner">
+    <div class="content-split">
+      <img src="/woman_ocean_sunrise_owlpod.webp" alt="Mental health support at Owl Pod" class="content-split-image">
+      <div class="content-split-text">
+        <h2>Our Clinic</h2>
+        <p>40 family medicine doctors and 5 psychiatrists specializing in mental health. Providing motivational interviewing, cognitive behavioral, and feelings-based therapy.</p>
+        <p>All sessions are virtual, covered by Alberta Health, and delivered by licensed medical doctors who care deeply about your wellbeing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Refer a Patient -->
+<section class="section-dark">
+  <div class="section-inner">
+    <h2>Refer a patient</h2>
+    <p>Doctors can refer patients safely and electronically through AVA EMR / ALETHEA, or by faxing the referral form to <strong>1-833-695-7637</strong>.</p>
+    <p>Medical clinics will hear back from us within 30 days. We only accept referrals directly from doctors.</p>
+    <div class="btn-group" style="margin-top: 1.5rem;">
+      <a href="/referral_form.pdf" class="btn-primary-dark" data-turbo="false">Referral Form</a>
+      <a href="mailto:info@owlpod.ca" class="btn-secondary-dark">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonial -->
+<section class="section-alt">
+  <div class="section-inner">
+    <div class="testimonial">
+      <p class="testimonial-quote">Finding care for my mental health has felt like an impossible task. My doctor and I hit it off immediately and my health has never been better.</p>
+      <p class="testimonial-author">Jackie, 27</p>
+    </div>
+  </div>
+</section>
+
+<!-- Meet Our Team -->
+<section id="team" class="section-white">
+  <div class="section-inner">
+    <h2 class="section-heading section-heading-center">Meet our doctors</h2>
+    <p class="section-subheading" style="text-align: center;">40+ physicians and psychiatrists dedicated to compassionate mental healthcare.</p>
+    <div class="people-grid">
+      <% @doctors.each do |doctor| %>
+        <div class="person-chip">
+          <div class="person-chip-name"><%= doctor[:name] %></div>
+          <div class="person-chip-role"><%= doctor[:role] %></div>
+        </div>
+      <% end %>
+    </div>
+
+    <h2 class="section-heading section-heading-center" style="margin-top: 4rem;">Our Staff</h2>
+    <div class="people-grid">
+      <% @staff.each do |member| %>
+        <div class="person-chip">
+          <div class="person-chip-name"><%= member[:name] %></div>
+          <div class="person-chip-role"><%= member[:role] %></div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<!-- Group Therapy -->
+<section id="group-therapy" class="section-alt">
+  <div class="section-inner">
+    <div class="group-details">
+      <h2>Group Therapy</h2>
+      <p>The power of community and connection is an indisputable ally on the journey to healing. Our 5-week virtual groups are facilitated by Owl Pod physicians.</p>
+    </div>
+
+    <ul class="styled-list">
+      <li>5 weeks long, facilitated by Owl Pod physicians</li>
+      <li>2 hours per session, every one or two weeks</li>
+      <li>Groups of approximately 10 participants</li>
+      <li>All sessions are virtual and by video (Zoom Healthcare, HIPAA compliant)</li>
+      <li>Cameras must be on during sessions</li>
+      <li>Requires a family doctor referral</li>
+      <li>Currently available to Alberta residents only</li>
+    </ul>
+
+    <h3 class="section-heading" style="margin-top: 3rem;">Current Groups</h3>
+    <p class="section-subheading">Choose the group that resonates with your journey. Once you complete one group, you can join another depending on availability.</p>
+    <div class="topic-chips">
+      <span class="topic-chip">Stress</span>
+      <span class="topic-chip">Loneliness</span>
+      <span class="topic-chip">Weight Management</span>
+      <span class="topic-chip">Anxiety</span>
+      <span class="topic-chip">Emotional Regulation</span>
+      <span class="topic-chip">Grief</span>
+      <span class="topic-chip">Caregiver Support</span>
+      <span class="topic-chip">Depression</span>
+      <span class="topic-chip">Procrastination</span>
+    </div>
+  </div>
+</section>
+
+<!-- Requirements to Join -->
+<section class="section-white">
+  <div class="section-inner">
+    <h2 class="section-heading">Requirements to join</h2>
+    <ol class="requirements-list">
+      <li>You must be an Alberta resident with valid Alberta Health coverage</li>
+      <li>You need a referral form from your family doctor</li>
+      <li>Pick the group you would like to join and let your doctor know</li>
+    </ol>
+    <div class="btn-group" style="margin-top: 2rem;">
+      <a href="/referral_form.pdf" class="btn-primary" data-turbo="false">Download Referral Form</a>
+      <a href="mailto:info@owlpod.ca" class="btn-secondary">Email Us</a>
+    </div>
+  </div>
+</section>
